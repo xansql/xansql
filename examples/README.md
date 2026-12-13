@@ -15,6 +15,16 @@ your-app/
 
 Because `db.serve(request: Request)` uses Web Standard `Request` / `Response`, Web-native frameworks forward requests in one line, while Node HTTP frameworks (`Express`, `NestJS`, `Xanix`) can use `toRequest` / `toResponse` from `xanout/http` directly.
 
+## Local Postgres / MySQL / Redis via Docker
+
+Start PostgreSQL 16, MySQL 8.4, and Redis 7 in one command before running server examples:
+
+```bash
+docker compose -f examples/docker-compose.yml up -d
+```
+
+Each server example includes a `.env.example` pre-configured for the compose credentials above.
+
 ## Index
 
 | Example | Stack | Key Features Covered |
@@ -22,6 +32,7 @@ Because `db.serve(request: Request)` uses Web Standard `Request` / `Response`, W
 | [xanix-fullstack](./xanix-fullstack) | Xanix + Express + React + SQLite | Official `xansql/main/`, `xanix/server`, `xanout/http`, Bridge, SSE, `XQL.file()`, Export |
 | [nextjs-app-router](./nextjs-app-router) | Next.js App Router + Postgres | Full app (`layout.tsx`, `page.tsx`, API routes), `xansql/main/`, Bridge, Uploads, SSE, Export |
 | [node-quickstart-sqlite](./node-quickstart-sqlite) | Node.js + SQLite | Runnable CLI-layout script: Relations, `.transform()`, `beforeCreate` hook, Transactions, CSV Export |
+| [ecommerce-transactions](./ecommerce-transactions) | Node.js + SQLite | Atomic checkout `db.transaction()`, stock rollback safety, multi-table relations, `aggregate()` |
 | [react-vite-spa](./react-vite-spa) | React (Vite) + Hono API | Separate SPA + Vite `/xansql` proxy, `xansql/main/`, `XQL.file()` uploads, SSE live feed |
 | [hono-api](./hono-api) | Hono + SQLite / Redis | 1-line `db.serve(c.req.raw)`, `xansql/main/`, `Model.export()`, `RedisCacheAdapter`, Auth guard |
 | [bun-serve](./bun-serve) | Bun (`Bun.serve`) + SQLite | Native Fetch handler, `xansql/main/`, SSE realtime, CSV export |

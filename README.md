@@ -1,12 +1,35 @@
 # xansql
 
+[![npm version](https://img.shields.io/npm/v/xansql?color=10b981&label=npm)](https://www.npmjs.com/package/xansql)
+[![npm downloads](https://img.shields.io/npm/dm/xansql?color=0ea5e9)](https://www.npmjs.com/package/xansql)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178c6)](https://www.typescriptlang.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-emerald)](./LICENSE)
+[![Docs](https://img.shields.io/badge/Docs-xansql.devnax.com-10b981)](https://xansql.devnax.com)
+
 The full-stack, zero-codegen TypeScript SQL ORM for **SQLite**, **MySQL**, and **PostgreSQL** — featuring declarative relations, schema migrations, query caching, dynamic sharding, read replicas, realtime SSE/WebSocket query buckets, schema transforms, lifecycle hooks, chunked file uploads, an encrypted browser RPC bridge, and **Xansql Studio**.
 
 - **Website & Docs:** https://xansql.devnax.com
 - **Framework Examples:** [./examples](./examples/README.md) (Next.js, Xanix, React + Vite, Hono, Bun, Elysia, Express, Fastify, NestJS, SvelteKit, Nuxt 3, Remix, Astro)
+- **Roadmap & Upcoming Pro Suite:** [ROADMAP.md](./ROADMAP.md)
 - **Bug Reports & Feature Requests:** [GitHub Issues](https://github.com/xansql/xansql/issues)
 
 > Install via `npm install xansql`. This repository hosts official documentation, full-stack framework [examples](./examples/README.md), release notes, and the public issue tracker.
+
+---
+
+## Why Xansql?
+
+| Feature | **xansql** | Typical SQL ORMs |
+|---|---|---|
+| Zero codegen (`prisma generate` not needed) | Yes | Often required |
+| SQLite + MySQL + PostgreSQL dialects | Built-in | Varies |
+| Relation-aware Query Caching (`Memory` / `File` / `Redis`) | Built-in | External |
+| Dynamic Sharding & Read Replicas (`syncReplicas`) | Built-in | Manual / Paid |
+| Encrypted Browser RPC Bridge (`httpseal`) + `XQL.file()` | Built-in | Separate API layer |
+| Realtime SSE & WebSocket Query Buckets | Built-in | External service |
+| Schema-level `.transform()` + Lifecycle Hooks | Built-in | Partial |
+| Streaming `Model.export()` (`csv`, `tsv`, `json`, `ndjson`, `sql`) | Built-in | Manual |
+| Built-in Local Visual IDE (`npx xql studio`) | Built-in | Separate tool |
 
 ---
 

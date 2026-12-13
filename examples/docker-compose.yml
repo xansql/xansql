@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: xansql
+      POSTGRES_PASSWORD: xansql_password
+      POSTGRES_DB: xansql_app
+    ports:
+      - "5432:5432"
+    volumes:
+      - xansql_pg_data:/var/lib/postgresql/data
+
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: xansql_password
+      MYSQL_DATABASE: xansql_app
+    ports:
+      - "3306:3306"
+    volumes:
+      - xansql_mysql_data:/var/lib/mysql
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+volumes:
+  xansql_pg_data:
+  xansql_mysql_data:
