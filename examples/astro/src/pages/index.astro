@@ -1,0 +1,18 @@
+---
+import { ArticleModel } from "../../xansql/main/index";
+
+export const prerender = false;
+const articles = await ArticleModel.find({
+  where: { published: true },
+  order: { id: "desc" },
+});
+---
+
+<html>
+  <body>
+    <h1>Astro SSR + Xansql</h1>
+    <ul>
+      {articles.map((article) => <li>{article.title}</li>)}
+    </ul>
+  </body>
+</html>
